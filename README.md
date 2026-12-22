@@ -47,6 +47,7 @@
     *   [Appwrite](#appwrite)
     *   [PocketBase](#pocketbase)
     *   [Parse Platform](#parse-platform)
+    *   [VSKI](#vski)
 *   [Headless CMS with BaaS Features](#headless-cms-with-baas-features)
     *   [Directus](#directus)
     *   [Strapi](#strapi)
@@ -297,6 +298,29 @@ These platforms are open source and designed to be deployed on your own infrastr
     *   UI/Dashboard might feel dated compared to modern alternatives.
     *   Scaling requires managing the Node.js application cluster and the database cluster.
 *   **Pricing Model:** Free (Open Source). Costs are associated with your own hosting infrastructure (server compute, database, storage).
+
+### [VSKI](https://vski.sh)
+
+*   **Description:** A lightweight backend server for applications and agents built on SQLite. One Go binary or Docker image provides the usual BaaS layer -- typed data API, auth, realtime, file storage, plus graphs, full-text/vector search and workflow automation, sized for small VPS and homelab deployments up to production.
+*   **Key Features:**
+    *   **Database:** Typed collections with relations, views and a filter language, on multi-tenant SQLite (a tenant can be a database file); direct SQL access via an admin console.
+    *   **Search:** Full-text (FTS5) and vector (sqlite-vec) indexes with hybrid ranking.
+    *   **Graphs:** Labelled nodes and weighted directed edges — no separate graph database.
+    *   **Realtime:** WebSocket subscriptions to any collection.
+    *   **Automation:** Durable workflows, trigger-driven pipelines, cron and outbound webhooks; plugins as supervised Python functions.
+    *   **Auth:** Admins, users, API keys, JWT and OAuth2, with a rule engine compiling permissions down to field level.
+    *   **Ops:** Migrations, Infrastructure-as-Code (`vski plan`/`vski apply`), replication, file-copy backup, desktop dashboard.
+    *   **SDKs:** Python and TypeScript/JS SDKs, CLI, and an MCP server (`vski mcp`) for agent tooling.
+*   **Pros:**
+    *   One binary/container, zero external services — no database server to install or tune.
+    *   Published, reproducible k6 benchmarks (10,000+ RPS sustained, sub-millisecond p95) against Postgres/MySQL on the same harness.
+    *   Same REST contract and SDK from a laptop to a fleet; read replicas for read scaling.
+    *   MCP support makes it usable as an agent memory/state backend (see the Agent Tutorial in the docs).
+*   **Cons:**
+    *   Source-available rather than OSI open source: free license for entities under $1M revenue and capital raised, commercial license above; no GitHub-hosted repo.
+    *   Single writer per database by design (horizontal reads via replicas, not multi-writer).
+    *   Younger ecosystem and community than Supabase, Appwrite or PocketBase; no managed cloud tier.
+*   **Pricing Model:** Free for entities under $1M revenue and capital raised; commercial license above either threshold; self-hosted only.
 
 ---
 
